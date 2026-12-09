@@ -1,3 +1,5 @@
+%% EXPERIMENT 6 - SIMULATION OF HEART DYNAMICS
+clear; close all; clc;
 %% INPUT PARAMETERS
 HR=72; % beats/min
 tau=0.20; % time constant (s)
