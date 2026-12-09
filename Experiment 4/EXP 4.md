@@ -1,65 +1,54 @@
-# EXPERIMENT 3: Tumor Segmentation Using Thresholding and Region Growing
+# EXPERIMENT 4: DICOM Image Analysis
 
 ## AIM:
-To segment a tumor-like region from a medical image using thresholding and region growing.
-
-## INPUT:
-A de-identified teaching medical image such as tumor_sample.png. It may be grayscale or RGB
+To read, visualize and quantitatively analyse a DICOM medical image using MATLAB.
 
 ## INPUT FILE/PARAMETERS:
-File name/model: tumor_sample.png
+File name/model: sample_ct.dcm
 
 ## THEORY/PRINCIPLE:
-Thresholding separates pixels by intensity. Region growing begins from a seed pixel and adds 
-neighbouring pixels whose intensity is sufficiently similar. The two methods illustrate different 
-approaches to image segmentation.
+DICOM (Digital Imaging and Communications in Medicine) is a standard format used to store medical images along with acquisition and technical metadata. MATLAB functions such as `dicominfo` and `dicomread` are used to read the image information and pixel data.
+
+For CT images, stored pixel values can be converted into Hounsfield Units (HU) using the rescale slope and intercept. Image normalization and windowing improve visualization, while Region of Interest (ROI) analysis calculates statistical parameters such as mean, standard deviation, minimum and maximum intensity values.
 
 ## PROCESSING FLOWCHART:
-<img width="1051" height="267" alt="image" src="https://github.com/user-attachments/assets/83a0e290-b8ee-4cbb-9a98-c74c30667774" />
+<img width="1036" height="257" alt="image" src="https://github.com/user-attachments/assets/1c7bb72a-ab43-4289-977f-d93dc174b092" />
 
 
-## PROCEDURE:
-1. Read the image.
-2. Convert the image to grayscale and normalize its intensity.
-3. Apply smoothing to reduce noise.
-4. Perform global thresholding followed by morphological operations to remove unwanted regions.
-5. Select a seed point for region growing.
-6. Perform four-connected region growing to segment the target region.
-7. Display the threshold-based mask, region-growing mask and boundary overlay.
-8. Calculate and compare the segmented areas.
+## PROCEDURE
+1. Load the DICOM file and read its metadata using `dicominfo`.
+2. Display selected technical metadata such as modality, image dimensions and pixel spacing.
+3. Read the image pixel array using `dicomread`.
+4. Display the original and normalized DICOM images.
+5. Convert stored pixel values into Hounsfield Units (HU) if rescale slope and intercept are available.
+6. Apply an illustrative CT window for better image visualization.
+7. Draw a Region of Interest (ROI) on the image.
+8. Calculate ROI pixel count, mean, standard deviation, minimum and maximum values.
 
-## OBSERVATION:
-1. Input file = tumor_sample.mat
-2. Image dimensions = 256 x 256 pixels
-3. Threshold value = 0.62
-4. Region-growing threshold = 0.62
-5. Seed point = (165, 110)
+## OBSERVATIONS:
+1. Image Modality = CT (depending on the input DICOM file)
+2. Image Dimensions = As obtained from DICOM metadata
+3. Slice Thickness / Pixel Spacing = As obtained from DICOM metadata
+4. ROI Pixel Count = As obtained from MATLAB
+5. ROI Mean and Standard Deviation = As obtained from MATLAB
 
-## INPUT:
-## FIGURE 1 - ORIGINAL IMAGE
-<img width="700" height="623" alt="EXP3_FIG1" src="https://github.com/user-attachments/assets/ba115886-9879-4846-a2e9-741cebd0903a" />
+## OUTPUT:
 
-
-## FIGURE 2 - THRESHOLD SEGMENTATION
-<img width="698" height="618" alt="EXP3_FIG2" src="https://github.com/user-attachments/assets/c787a500-1671-481d-91d8-5e99e57f2f2c" />
+## FIGURE 1 - ORIGINAL DICOM IMAGE
+<img width="345" height="274" alt="EXP4_FIG1" src="https://github.com/user-attachments/assets/2a29f664-9ce4-48a5-85f4-9fbaa9cc95f4" />
 
 
-## FIGURE 3 - REGION GROWING
-<img width="700" height="623" alt="EXP3_FIG3" src="https://github.com/user-attachments/assets/22053258-1065-41bb-8abe-1c868b8ce0f5" />
+## FIGURE 2 - NORMALIZED DICOM IMAGE
+<img width="341" height="275" alt="EXP4_FIG2" src="https://github.com/user-attachments/assets/62a68841-a4a1-41d0-b08a-7e45740366cd" />
 
 
-## FIGURE 4 - SEGMENTATION COMPARISON
-<img width="692" height="473" alt="EXP3_FIG4" src="https://github.com/user-attachments/assets/7f180b9e-e076-431f-9576-2140b9020ff1" />
+## FIGURE 3 - WINDOWED CT IMAGE
+<img width="345" height="274" alt="EXP4_FIG3" src="https://github.com/user-attachments/assets/df6e2dee-8528-463b-afac-781bc9d039f9" />
 
 
-## FIGURE 5 -  SEGMENTATION OVERLAY
-<img width="700" height="623" alt="EXP3_FIG5" src="https://github.com/user-attachments/assets/c2d51d16-e7df-4c1e-bd19-5e002d2866ee" />
+## FIGURE 4 - ROI ANALYSIS
+<img width="372" height="300" alt="EXP4_FIG4" src="https://github.com/user-attachments/assets/68758eca-7fe1-443c-b734-b5e1df608aaf" />
 
 
 ## RESULT:
-The experiment was performed successfully using MATLAB. The input was processed according to the 
-stated method and the expected biomedical output was obtained.
-
-## FINAL VALUE:
-1. Thresholding segmented area = 1139 pixels
-2. Region-growing segmented area = 1121 pixels
+The experiment was performed successfully using MATLAB. The DICOM image was read and visualized, and its technical metadata was extracted. ROI analysis was performed to obtain statistical parameters such as mean, standard deviation, minimum and maximum intensity values.
